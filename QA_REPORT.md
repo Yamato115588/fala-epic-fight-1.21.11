@@ -46,3 +46,16 @@ python tools/parity/compare_matrices.py --animation-only "$PINNED_UPSTREAM_ARCHI
 | Models, skeletons, animations, combat, movement, camera, IK, effects and sounds across clients | NOT TESTED in-world | The target never reached the scene. The 2,112 existing numeric animation samples remain valid. The reference damage measurements are observations and vary between input runs. No cross-client timing, pose, pixel, audio or IK equivalence has been established. |
 
 To reproduce, put the archived level.dat in a new saves/Parity directory in each test instance and pass --quickPlaySingleplayer Parity. The fixture has no player or chunk files. Use the recorded scene inputs after joining, with identical viewport and hardware. The runtime prerequisite is written permission for the port to use the upstream authored media, followed by loading that authorized pack. Upstream's README permits playing the original mod in a modpack. The separate asset license governs reusing its media in this port. [Input sequence](test-evidence/v3/visual/SceneInput.java) · [Checksums](test-evidence/v3/visual/SHA256SUMS.txt) · [Upstream license](https://github.com/Antikythera-Studios/epicfight/blob/866a2a1e4268d0d7897c6a5be4ef1e58e47d7443/LICENSE-ASSETS)
+
+## Upstream weapon collider comparison · 1 December 2026
+
+**PASS.** The pinned official Fabric source on Minecraft 1.21.1 and the compiled port on 1.21.11 agreed on all 69 transformed poses and 3,942 collision decisions (1,278 hits and 2,664 misses). For each pose the runner compared the center, rotated vertices, normals and broad-phase bounding box. Of the 3,942 decisions, 162 exercised exact face contact and positions 1/1024 of a block inside and outside a face. Another 3,780 placed the opponent on a grid against individual boxes with the official sword and spear dimensions, varied rotations, nonuniform scales and mirrored transforms. The saved digest covers the ordered results. [Output](test-evidence/v3/collider-parity.log) · [Scenario](tools/parity/ColliderScenario.java)
+
+The harness compiles the collider and math classes directly from the digest-checked upstream source archive. Each JVM verifies where its production classes were loaded from. The reference classpath used the installed official Epic Fight 21.17.3 JAR, NeoForge 21.1.219 client/universal JARs, the named 1.21.1 client JAR and their runtime libraries. The port used the existing Gradle writeParityClasspath output. Reproduce the targeted check with Java 21:
+
+```sh
+python tools/parity/compare_colliders.py "$UPSTREAM_ARCHIVE" "$REFERENCE_CLASSPATH_FILE" \
+    "$TARGET_CLASSPATH_FILE" "$PORT_DIR/build/classes/java/main"
+```
+
+Multi-sample attack timing, live hits and paired visual/audio parity remain untested for this port. The 2,112 earlier animation samples and the compute shader checks retain their recorded results. The asset review found no grant for loading the original biped rig into the port. [License review and permission draft](docs/UPSTREAM-ASSET-PERMISSION.md)
