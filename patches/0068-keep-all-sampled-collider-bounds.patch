@@ -1,0 +1,9 @@
+--- a/src/main/java/yesman/epicfight/api/collider/MultiCollider.java
++++ b/src/main/java/yesman/epicfight/api/collider/MultiCollider.java
+@@ -85,5 +85,5 @@
+ 				outerBox = collider.getHitboxAABB();
+ 			} else {
+-				outerBox.minmax(collider.getHitboxAABB());
++				outerBox = outerBox.minmax(collider.getHitboxAABB());
+ 			}
+ 		}

@@ -2,7 +2,7 @@
 
 ## Current task
 
-Epic Fight upstream port. The official in-game baseline is captured. Paired in-world comparison is blocked at the target biped rig. Resume with written media permission and the saved scene in test-evidence/v3/visual. The 2,112 animation samples remain verified. The independent collider comparison passed for 69 poses and 3,942 hit/miss decisions. The permission request is drafted in docs/UPSTREAM-ASSET-PERMISSION.md. The next independent combat check is multi-sample attack timing between keyframes.
+Epic Fight upstream port. The official in-game baseline is captured. Paired in-world comparison is blocked at the target biped rig. Resume with written media permission and the saved scene in test-evidence/v3/visual. The 2,112 animation samples remain verified. The independent collider comparison passed for 69 poses and 3,942 hit/miss decisions. The permission request is drafted in docs/UPSTREAM-ASSET-PERMISSION.md. Multi-sample timing now matches across 144 sweeps. A broad-phase correction restores later-sample detections. The next independent combat check is phase contact-window selection at tick boundaries.
 
 ## Project requirements
 

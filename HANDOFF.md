@@ -127,3 +127,9 @@ The official 21.17.3 reference entered the flat-world fixture. The current Fabri
 Rechecked the pinned upstream asset license against default-branch revision 48910370c04c. The text is identical. Project records supplied no written grant for local use of these assets in the port. The [permission request](docs/UPSTREAM-ASSET-PERMISSION.md) is drafted and unsent. When the rights holders reply, verify the approved files, operators, test environment, adaptations and capture scope before loading the rig or sharing new comparisons. A download supplied by a player establishes possession only.
 
 The independent collider test passed on 69 transforms and 3,942 decisions across both versions. The production code, existing animation and shader results, and official reference capture are unchanged. [Collider evidence](test-evidence/v3/collider-parity.log) · [QA details](QA_REPORT.md). The next independent task is to compare multi-sample attack timing. The matching in-world scene remains blocked on authorized media.
+
+### Multi-sample timing and later hits · 1 December 2026
+
+The port now retains the AABB union for every sample of an attack. In the fixture, 460 additional intended targets were detected and all 144 schedules matched upstream. Offline compile and the targeted regression passed. The 6,054 previous animation/collider cases and compute shader results were reused. Next independent check is attack phase contact windows at tick boundaries. [Regression evidence](test-evidence/v3/sweep-timing.log)
+
+The permission message is prepared for the project owner's approval and remains unsent. Hold all tests that use upstream media in the port until written rights-holder permission covers those files, environment and captures. [Permission request](docs/UPSTREAM-ASSET-PERMISSION.md#draft-to-the-epic-fight-team) · [Official Discord](https://discord.com/invite/NbAJwj8RHg)

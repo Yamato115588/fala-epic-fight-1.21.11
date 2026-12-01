@@ -59,3 +59,16 @@ python tools/parity/compare_colliders.py "$UPSTREAM_ARCHIVE" "$REFERENCE_CLASSPA
 ```
 
 Multi-sample attack timing, live hits and paired visual/audio parity remain untested for this port. The 2,112 earlier animation samples and the compute shader checks retain their recorded results. The asset review found no grant for loading the original biped rig into the port. [License review and permission draft](docs/UPSTREAM-ASSET-PERMISSION.md)
+
+## Multi-sample attack timing · 1 December 2026
+
+**PASS for the isolated sweep.** Across 144 cases the port requested the same pose times as the pinned upstream Fabric implementation. The fixture exercised the root and hand joint paths, extra collider settings, different attack speeds, stationary attacks and motion in both directions. It ran production MultiCollider, MultiOBBCollider and narrow-phase code. Test-only world and animation inputs supplied an identity pose, recorded the times requested and placed a target at each sample.
+
+Before the fix, both upstream and the port found 374 of 834 intended target placements. The Minecraft AABB union returns a new box. MultiCollider discarded that return value, so the world query saw only the first sample's bounds. Retaining the union recovered all 460 missed placements across 96 moving sweeps. Stationary results were preserved. The test also checked that the attacker, spectators, distant candidates and targets in gaps between samples were excluded. This is a deliberate correction to upstream behavior. [Fix](patches/0068-keep-all-sampled-collider-bounds.patch) · [Reference trace](test-evidence/v3/sweep-reference.trace) · [Verified output](test-evidence/v3/sweep-timing.log)
+
+The offline incremental compile succeeded. The prior 6,054 animation/collider cases and the recorded compute-shader results were reused. In-world pose, sound and multiplayer comparisons remain paused pending written permission. To run only the new regression using the pinned reference trace and the existing writeParityClasspath output:
+
+```sh
+python tools/parity/compare_sweeps.py "$TARGET_CLASSPATH_FILE" "$PORT_DIR/build/classes/java/main" \
+    --reference-trace test-evidence/v3/sweep-reference.trace
+```

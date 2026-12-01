@@ -1,0 +1,4 @@
+PASS 144 sweeps with bit-identical sample times.
+PASS 834 intended hits; 460 recovered across 96 moving sweeps.
+Upstream trace SHA-256 6c7cc2c777d991f9c1e444558240ccada02ce2d589621dfa9c9eddf58ba61dc5
+Fixed trace SHA-256 141ba09feccd43f72ab7113d62e8166da8259b75b682076d826241b7c4fbab5d
