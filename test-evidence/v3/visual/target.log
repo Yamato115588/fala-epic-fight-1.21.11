@@ -1,0 +1,18 @@
+Target 21.17.3-fala.3-dev+mc1.21.11
+JAR SHA-256 c1b65b337f8b45466ca3f335dc9704e1713dce551e72511b78dabb07fc81f384
+Compute shader SHA-256 ac4553fdd6de236b2ab71b4dbd94623bc16452a63a4f7c98e50573fd84880318
+
+build.log
+BUILD SUCCESSFUL in 53s
+
+target-matched.log
+[14:26:29] [Render thread/WARN]: [Computer Shader Acceleration] OpenGL Version: 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+[14:26:29] [Render thread/WARN]: [Computer Shader Acceleration] Compute Shader: Supported
+[14:26:29] [Render thread/INFO]: [STDOUT]: [Fala visual QA] vanilla skin compute program GL_LINK_STATUS=true
+Caused by: java.io.FileNotFoundException: epicfight:animmodels/entity/biped.json
+[14:26:37] [Render thread/INFO]: Caught error loading resourcepacks, removing all selected resourcepacks
+
+compute.log
+PASS: weighted skinning, Vanilla and Iris records, hidden triangles, six RenderPass readbacks and preserved SSBO range. llvmpipe (LLVM 19.1.7, 256 bits)
+PASS: weapon trail extracted into Minecraft SubmitNodeStorage, four particle vertices and six indices
+PASS: textured and glowing particle layouts, additive blending and 45 production lightning triangles

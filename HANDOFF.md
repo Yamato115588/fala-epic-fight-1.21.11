@@ -117,3 +117,7 @@ The repository now preserves the tested Fala Phone source, the e4mc owner-check 
 ### Epic Fight · keyframe and pose comparison complete
 
 2,112 keyframe and two-joint blending samples matched the pinned official Fabric implementation on the same 1.21.11 runtime. The incremental classes task and the targeted comparison passed. No production implementation changed. Evidence and invocation are in QA_REPORT.md. Next small upstream task: compare collider transforms and hit/miss decisions at weapon-range boundaries using fixed inputs. Authored clip comparisons still require upstream asset permission.
+
+### 1 December 2026 · first in-game visual comparison
+
+The official 21.17.3 reference entered the flat-world fixture. The current Fabric port stopped at resource reload while resolving the authored biped rig. Reused the 2,112 passing interpolation samples. The default build now packages the already implemented CC0 skin compute backend. The running target reported a linked OpenGL program. Keep the existing upstream-first shader lookup. Next input needed is written permission covering use of upstream media in the port and capture of the comparison. Then load the authorized resources, repeat the saved fixture and compare both clients in-world. See QA_REPORT.md for captures and exact scope.

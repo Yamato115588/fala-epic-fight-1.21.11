@@ -1,0 +1,25 @@
+Reference artifact: Modrinth VK0u97Q8, NeoForge 21.1.219 on Minecraft 1.21.1.
+SHA-256: 4abac6e52e6024e0ee18f786c125e48b221c7827c61bea38fdf643b91219bc40
+Additional reference dependencies (project ID, version ID, file):
+6avVoBVB Zb6dytvm SimplyTooltips-neoforge-0.1.5.jar
+hYykXjDp jRuOkBAG fzzy_config-0.7.7+fix1+1.21+neoforge.jar
+ordsPcFz 9ZlVvei8 kotlinforforge-5.13.0-all.jar
+lhGA9TYQ xGfBrBzj architectury-13.0.12-neoforge.jar
+
+First official launch:
+	Caused by 0: java.lang.NoClassDefFoundError: net/sweenus/simplytooltips/api/TooltipProvider
+
+Joined reference world and exercised controls:
+[14:26:06] [Server thread/INFO] [minecraft/MinecraftServer]: FalaV3QA joined the game
+[14:27:39] [Server thread/INFO] [minecraft/MinecraftServer]: [FalaV3QA: Teleported FalaV3QA to 0.500000, -60.000000, 0.500000]
+[14:27:40] [Server thread/INFO] [minecraft/MinecraftServer]: [FalaV3QA: Replaced a slot on FalaV3QA with [Iron Sword]]
+[14:27:42] [Server thread/INFO] [minecraft/MinecraftServer]: [FalaV3QA: Summoned new Husk]
+[14:28:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Husk has the following entity data: 20.0f
+[14:28:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Husk has the following entity data: 4.403995f
+
+Recorded combat with OpenAL stereo output (second reference session):
+[14:29:46] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device Wave File Writer
+[14:29:57] [Server thread/INFO] [minecraft/MinecraftServer]: FalaV3QA joined the game
+[14:30:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Husk has the following entity data: 20.0f
+[14:30:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Husk has the following entity data: 9.58251f
+Recorded 48000 Hz stereo PCM; peak 12957/32768. Muxed as AAC with the X11 screen capture.

@@ -2,7 +2,7 @@
 
 ## Current task
 
-Epic Fight upstream port. Keyframe interpolation and pose blending are verified on the recorded fixture. Next session: compare upstream and port collider transformations and hit/miss decisions at weapon-range boundaries. See HANDOFF.md for the checkpoint.
+Epic Fight upstream port. The official in-game baseline is captured. Paired in-world comparison is blocked at the target biped rig. Resume with written media permission and the saved scene in test-evidence/v3/visual. The 2,112 animation samples remain verified. Independent collider boundary comparisons remain queued.
 
 ## Project requirements
 

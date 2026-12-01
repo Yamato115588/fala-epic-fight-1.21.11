@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
@@ -57,6 +58,22 @@ def extract_code(archive, destination):
                 target.chmod(0o755)
 
 
+def install_port_shader(resources):
+    """Include the port's existing CC0 compute backend in the default profile."""
+    path = Path('assets/fala_epicfight/shaders/compute/skin.comp')
+    destination = resources / path
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    source = PROJECT / 'replacement-assets'
+    shutil.copyfile(source / 'skin.comp', destination)
+
+    notice = resources / 'META-INF/fala-replacement-assets'
+    notice.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source / 'CC0-1.0.txt', notice / 'CC0-1.0.txt')
+    manifest = dict(license='CC0-1.0', origin='Fala SiayaCraft compute backend',
+                    sha256={path.as_posix(): hashlib.sha256(destination.read_bytes()).hexdigest()})
+    (notice / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='New directory for the generated Gradle project')
@@ -93,6 +110,8 @@ def main():
         if args.beta_reference_assets:
             subprocess.run([sys.executable, str(PROJECT / 'replacement-assets/build_assets.py'),
                             str(stage / 'src/main/resources')], check=True)
+        else:
+            install_port_shader(stage / 'src/main/resources')
         migrate_recipes(stage)
         migrated = migrate(stage)
         stage.rename(output)
